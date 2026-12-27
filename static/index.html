@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodAI: Know What You Eat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo-block">
+      <img src="logo-darkblue.svg" alt="Logo" class="logo-icon" />
+      <img src="cafd.jpeg" alt="Logo" class="logo-icon" />
+      <div class="logo-text">
+        <h1>FoodAI</h1>
+        <p data-i18n="sub_title">AI-powered Central Asian cuisine recognition</p>
+      </div>
+    </div>
+    <div class="nav-controls">
+      <div class="language-dropdown">
+  <button id="lang-toggle" class="lang-btn">🌐 English ▾</button>
+  <ul id="lang-menu" class="lang-menu">
+    <li data-lang="kk">Қазақша</li>
+    <li data-lang="ru">Русский</li>
+    <li data-lang="en">English</li>
+  </ul>
+</div>
+      </div>
+  </header>
+
+  <section class="hero">
+    <div class="overlay">
+      <h2 ><span class="highlight" data-i18n="highlight">Discover the world</span><br><span data-i18n="title">of Central Asian cuisine</span> </h2>
+      <p class="hero-subtext" data-i18n="hero_subtext">
+        Upload a photo of a dish and let AI identify its name, ingredients, and cultural history from the rich heritage of Central Asia.
+      </p>
+      <div class="badges">
+        <span data-i18n="classes">239 classes</span>
+        <span>🧠 YOLOv12</span>
+        <span>📊 CAFSD Dataset</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="upload-section">
+    <div class="upload-card">
+      <h3 data-i18n="upload_title">Upload food image</h3>
+      <p class="upload-subtext" data-i18n="upload_subtext">Supports JPG, PNG, WebP files up to 10MB</p>
+
+      <div class="drop-area" id="drop-area">
+        <div class="drop-icon">📷</div>
+        <p class="drop-text" data-i18n="drop_text">Drag image here</p>
+        <p class="drop-subtext" data-i18n="drop_subtext">or choose one of the options below</p>
+        <input type="file" id="fileElem" accept="image/*" hidden>
+      </div>
+
+      <div class="preview" id="imagePreviewContainer">
+          <img id="imagePreviewImg" src="#" alt="Предварительный просмотр" style="display: none; max-width: 100%; height: auto; border-radius: 8px; margin-top: 15px;">
+      </div>
+
+      <div class="upload-buttons">
+        <label class="btn upload-btn" for="fileElem" data-i18n="upload_btn">
+          📤 Choose file
+        </label>
+        </div>
+    </div>
+  </section>
+
+  <div class="container" style="max-width: 700px; margin: 20px auto; padding: 0 20px;">
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;" data-i18n="loading">
+            Загрузка...
+        </div>
+        <div id="errorMessages" class="error-messages" style="display: none;"></div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2 data-i18n="results">Результаты:</h2>
+            <p><strong><span data-i18n="recognized_dish">Распознанное блюдо:</span></strong> <span id="foodName"></span></p>
+            <h3 data-i18n="description_title">Описание:</h3>
+            <div id="descriptionContent">
+                <p><strong>English:</strong> <span id="descEn"></span></p>
+                <p><strong>Русский:</strong> <span id="descRu"></span></p>
+                <p><strong>Қазақша:</strong> <span id="descKk"></span></p>
+            </div>
+            <h3 data-i18n="ingredients">Ингредиенты:</h3>
+            <ul id="ingredientsList"></ul>
+            <div class="raw-ml-predictions" style="margin-top: 20px;">
+                <h4 data-i18n="raw_ml_predictions">Предсказания ML (для отладки):</h4>
+                <pre id="mlPredictions"></pre>
+            </div>
+        </div>
+    </div>
+
+     
+
+  <script src="script.js"></script>
+
+</body>
+</html>

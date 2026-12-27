@@ -1,0 +1,31 @@
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.ipynb_checkpoints
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# dotenv
+.env
+.flaskenv
+
+# Docker
+*.env # Чтобы гарантировать, что все .env файлы игнорируются
+
+# node.js
+node_modules/
+dist/
+build/
+.parcel-cache/
+
+# MacOS
+.DS_Store
+
+# Logs
+*.log
