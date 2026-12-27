@@ -19,7 +19,7 @@ Upload a food image and FoodAI uses a YOLO model to identify the most confident 
 | | |
 |:--|:--|
 | 📸 **Image input** | Choose an image or drag it into the upload area |
-| 🔍 **Food recognition** | Run inference with the included `best.pt` model |
+| 🔍 **Food recognition** | Run inference with the supplied YOLO model |
 | 🌍 **Three languages** | Explore descriptions in English, Russian and Kazakh |
 | 🧾 **Ingredients** | View a generated ingredient list |
 | 🧠 **Built for exploration** | Inspect the model's raw predictions |
@@ -36,7 +36,7 @@ The frontend is served by FastAPI, which also provides the image-upload API. Mod
 
 ## 🚀 Run locally
 
-You will need Python, the included model file, and an Oylan API key. The project does not include a locked dependency environment, so compatible package versions may depend on your platform.
+You will need Python, an Oylan API key, and the `best.pt` model file from the original project archive. The model file is not currently in this repository; copy it into the project directory before starting the app. The project does not include a locked dependency environment, so compatible package versions may depend on your platform.
 
 ```bash
 # Create and activate a virtual environment
@@ -61,7 +61,7 @@ The app loads `best.pt` from the current working directory. The Oylan service mu
 
 ```text
 ├── app.py                 # FastAPI app, inference and Oylan integration
-├── best.pt                # YOLO model weights
+├── best.pt                # Model weights (supply separately)
 └── static/
     ├── index.html         # Application interface
     ├── style.css          # Styling
